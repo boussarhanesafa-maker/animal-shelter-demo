@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refuge Espoir — Animal Rescue & Adoption</title>
+  <style>
+    :root {
+      --bg-page: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-accent-soft: #f1f5f2;
+      --text-main: #18201c;
+      --text-muted: #56635c;
+      --primary: #1f5c47;
+      --primary-hover: #164434;
+      --accent: #c87d4b;
+      --border: #e3e7e4;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --shadow: 0 10px 28px rgba(24, 32, 28, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      background: radial-gradient(circle at top right, #e8f0ec 0%, var(--bg-page) 60%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 740px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--bg-accent-soft);
+      border: 1px solid #d4e0d8;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-soft {
+      background: var(--bg-accent-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Animal Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .animal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-top h3 {
+      font-size: 1.15rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #fdf4ee;
+      border: 1px solid #f2decb;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-content p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.35rem;
+      flex-grow: 1;
+    }
+
+    .btn-card {
+      width: 100%;
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      border: 1px solid #cfe0d6;
+    }
+
+    .btn-card:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Support Cards */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .info-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: #141b17;
+      color: #e6ece8;
+      padding: 3rem 0 1.75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #26322b;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-col p {
+      color: #9ba9a1;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: #d4e0d8;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      color: #84938a;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 3.25rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">🐾</span>
+        <span>Refuge Espoir</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#animals" data-i18n="nav_animals">Adoption</a>
+        <a href="#support" data-i18n="nav_support">Dons & Aide</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow" data-i18n="hero_badge">Projet Bénévole • Casablanca</span>
+      <h1 data-i18n="hero_title">Donnons une seconde chance aux animaux qui attendent un foyer.</h1>
+      <p data-i18n="hero_desc">
+        Nous recueillons, soignons et proposons à l'adoption des chiens et des chats abandonnés tout en sensibilisant au bien-être animal.
+      </p>
+      <div class="hero-actions">
+        <a href="#animals" class="btn btn-primary" data-i18n="hero_cta_primary">Découvrir les animaux</a>
+        <a href="#support" class="btn btn-secondary" data-i18n="hero_cta_secondary">Soutenir le refuge</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animals Section -->
+  <section id="animals" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="animals_title">Animaux disponibles à l'adoption</h2>
+        <p data-i18n="animals_desc">Chaque adoption libère une place pour un autre animal en détresse.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Animal 1 -->
+        <article class="animal-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80" alt="Milo" />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <h3>Milo</h3>
+              <span class="pill" data-i18n="tag_dog_1y">Chien • 1 an</span>
+            </div>
+            <p data-i18n="milo_desc">
+              Sociable, affectueux et vacciné. Il s'adapte facilement à la vie de famille et aime les promenades.
+            </p>
+            <a href="https://wa.me/212600000000?text=Bonjour%2C%20je%20souhaite%20des%20infos%20pour%20adopter%20Milo."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-card"
+               data-i18n="adopt_btn">
+              Contacter sur WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Animal 2 -->
+        <article class="animal-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="Luna" />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <h3>Luna</h3>
+              <span class="pill" data-i18n="tag_cat_8m">Chat • 8 mois</span>
+            </div>
+            <p data-i18n="luna_desc">
+              Douce, calme et propre. Idéale pour un foyer paisible souhaitant offrir beaucoup d'attention.
+            </p>
+            <a href="https://wa.me/212600000000?text=Bonjour%2C%20je%20souhaite%20des%20infos%20pour%20adopter%20Luna."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-card"
+               data-i18n="adopt_btn">
+              Contacter sur WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Animal 3 -->
+        <article class="animal-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=700&q=80" alt="Rocky" />
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <h3>Rocky</h3>
+              <span class="pill" data-i18n="tag_dog_2y">Chien • 2 ans</span>
+            </div>
+            <p data-i18n="rocky_desc">
+              Loyal, vif et attachant. Parfait pour une personne active prête à lui offrir stabilité et affection.
+            </p>
+            <a href="https://wa.me/212600000000?text=Bonjour%2C%20je%20souhaite%20des%20infos%20pour%20adopter%20Rocky."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-card"
+               data-i18n="adopt_btn">
+              Contacter sur WhatsApp
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support Section -->
+  <section id="support" class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="support_title">Soutenir le refuge</h2>
+        <p data-i18n="support_desc">Chaque contribution aide à couvrir l'alimentation, les soins vétérinaires et l'accueil quotidien.</p>
+      </div>
+
+      <div class="support-grid">
+        <div class="info-card">
+          <h3 data-i18n="rib_title">Virement / Don financier</h3>
+          <p><strong data-i18n="bank_label">Banque :</strong> [Nom de la banque]</p>
+          <p><strong>RIB :</strong> 000 000 0000000000000000 00</p>
+          <p><strong data-i18n="holder_label">Bénéficiaire :</strong> Association [Nom du Refuge]</p>
+        </div>
+
+        <div class="info-card">
+          <h3 data-i18n="supplies_title">Dons matériels</h3>
+          <p data-i18n="supplies_desc">
+            Croquettes, pâtées, litière, couvertures propres, vermifuges et matériel de soin sont essentiels au quotidien.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3 data-i18n="foster_title">Famille d'accueil & Bénévolat</h3>
+          <p data-i18n="foster_desc">
+            Accueillez temporairement un animal en convalescence ou aidez sur le terrain selon vos disponibilités.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h3>Refuge Espoir</h3>
+        <p data-i18n="location_text">Casablanca, Maroc</p>
+        <p>WhatsApp : +212 6 00 00 00 00</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://wa.me/212600000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p data-i18n="credit_text">Site maquette réalisé bénévolement par Safaa Boussarhane — Étudiante en informatique (FSBM)</p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      fr: {
+        nav_animals: "Adoption",
+        nav_support: "Dons & Aide",
+        nav_contact: "Contact",
+        hero_badge: "Projet Bénévole • Casablanca",
+        hero_title: "Donnons une seconde chance aux animaux qui attendent un foyer.",
+        hero_desc: "Nous recueillons, soignons et proposons à l'adoption des chiens et des chats abandonnés tout en sensibilisant au bien-être animal.",
+        hero_cta_primary: "Découvrir les animaux",
+        hero_cta_secondary: "Soutenir le refuge",
+        animals_title: "Animaux disponibles à l'adoption",
+        animals_desc: "Chaque adoption libère une place pour un autre animal en détresse.",
+        tag_dog_1y: "Chien • 1 an",
+        tag_cat_8m: "Chat • 8 mois",
+        tag_dog_2y: "Chien • 2 ans",
+        milo_desc: "Sociable, affectueux et vacciné. Il s'adapte facilement à la vie de famille et aime les promenades.",
+        luna_desc: "Douce, calme et propre. Idéale pour un foyer paisible souhaitant offrir beaucoup d'attention.",
+        rocky_desc: "Loyal, vif et attachant. Parfait pour une personne active prête à lui offrir stabilité et affection.",
+        adopt_btn: "Contacter sur WhatsApp",
+        support_title: "Soutenir le refuge",
+        support_desc: "Chaque contribution aide à couvrir l'alimentation, les soins vétérinaires et l'accueil quotidien.",
+        rib_title: "Virement / Don financier",
+        bank_label: "Banque :",
+        holder_label: "Bénéficiaire :",
+        supplies_title: "Dons matériels",
+        supplies_desc: "Croquettes, pâtées, litière, couvertures propres, vermifuges et matériel de soin sont essentiels au quotidien.",
+        foster_title: "Famille d'accueil & Bénévolat",
+        foster_desc: "Accueillez temporairement un animal en convalescence ou aidez sur le terrain selon vos disponibilités.",
+        location_text: "Casablanca, Maroc",
+        credit_text: "Site maquette réalisé bénévolement par Safaa Boussarhane — Étudiante en informatique (FSBM)"
+      },
+      en: {
+        nav_animals: "Adoption",
+        nav_support: "Donate & Help",
+        nav_contact: "Contact",
+        hero_badge: "Volunteer Project • Casablanca",
+        hero_title: "Giving a second chance to animals waiting for a loving home.",
+        hero_desc: "We rescue, care for, and rehome abandoned dogs and cats while promoting responsible animal welfare.",
+        hero_cta_primary: "Meet the animals",
+        hero_cta_secondary: "Support the shelter",
+        animals_title: "Animals Available for Adoption",
+        animals_desc: "Every adoption opens a spot for another animal in need.",
+        tag_dog_1y: "Dog • 1 yr",
+        tag_cat_8m: "Cat • 8 mos",
+        tag_dog_2y: "Dog • 2 yrs",
+        milo_desc: "Friendly, affectionate, and vaccinated. Adapts well to family life and enjoys daily walks.",
+        luna_desc: "Gentle, calm, and litter-trained. Ideal for a peaceful home ready to give lots of care.",
+        rocky_desc: "Loyal, lively, and devoted. Great fit for an active adopter offering stability and affection.",
+        adopt_btn: "Message on WhatsApp",
+        support_title: "Support the Shelter",
+        support_desc: "Every contribution helps cover food, veterinary care, and daily shelter operations.",
+        rib_title: "Bank Transfer / Donation",
+        bank_label: "Bank:",
+        holder_label: "Account Name:",
+        supplies_title: "Supply Donations",
+        supplies_desc: "Dry or wet food, litter, clean blankets, dewormers, and basic medical supplies are always needed.",
+        foster_title: "Fostering & Volunteering",
+        foster_desc: "Foster a recovering animal temporarily or help out on-site when your schedule allows.",
+        location_text: "Casablanca, Morocco",
+        credit_text: "Demo website built voluntarily by Safaa Boussarhane — Computer Science Student (FSBM)"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".lang-btn");
+    const i18nElements = document.querySelectorAll("[data-i18n]");
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      i18nElements.forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+  </script>
+</body>
+</html>
